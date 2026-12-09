@@ -114,7 +114,7 @@ src/
 1. Push 到 GitHub，在 Vercel 导入仓库，框架自动识别 Next.js。
 2. 在 Vercel 项目 Settings → Environment Variables 填入：
    - `DEEPSEEK_API_KEY`（必填，否则自动降级为演示模式）
-   - `NEXT_PUBLIC_SITE_URL`（选填，你的实际域名，如 `https://nebula-ai.vercel.app`；不填则默认用该占位域名）
+   - `NEXT_PUBLIC_SITE_URL`（选填，你的实际域名，如 `https://nebula-ai-alpha.vercel.app`；不填则默认用该占位域名）
 3. Deploy。首次 `npm run build` 需通过，本地可先执行 `npm run build && npm run start` 验证。
 
 > SEO 域名（metadataBase / sitemap / robots）统一读取 `NEXT_PUBLIC_SITE_URL` 环境变量，部署后按需设置即可，无需改代码。
