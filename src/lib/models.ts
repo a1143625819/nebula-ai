@@ -1,0 +1,133 @@
+import type { ModelInfo, Settings } from './types';
+
+/**
+ * 所有模型统一走 OpenAI 兼容的 /chat/completions 协议。
+ * 只要服务商提供 OpenAI 兼容端点，在这里加一条即可。
+ */
+export const MODELS: ModelInfo[] = [
+  {
+    id: 'deepseek-chat',
+    name: 'DeepSeek V3',
+    provider: 'DeepSeek',
+    description: '性价比之王，通用对话与代码都很强',
+    icon: 'sparkles',
+    color: '#4d6bfe',
+    baseUrl: 'https://api.deepseek.com/v1',
+    model: 'deepseek-chat',
+    context: '64K',
+    badge: '推荐',
+    needsKey: true,
+    envKey: 'DEEPSEEK_API_KEY',
+  },
+  {
+    id: 'deepseek-reasoner',
+    name: 'DeepSeek R1',
+    provider: 'DeepSeek',
+    description: '深度思考模型，展示完整思维链',
+    icon: 'brain',
+    color: '#7c5cff',
+    baseUrl: 'https://api.deepseek.com/v1',
+    model: 'deepseek-reasoner',
+    context: '64K',
+    badge: '会思考',
+    needsKey: true,
+    envKey: 'DEEPSEEK_API_KEY',
+  },
+  {
+    id: 'gpt-4o-mini',
+    name: 'GPT-4o mini',
+    provider: 'OpenAI',
+    description: 'OpenAI 轻量主力，速度快、稳定',
+    icon: 'openai',
+    color: '#10a37f',
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
+    context: '128K',
+    needsKey: true,
+    envKey: 'OPENAI_API_KEY',
+  },
+  {
+    id: 'gpt-4o',
+    name: 'GPT-4o',
+    provider: 'OpenAI',
+    description: 'OpenAI 旗舰，复杂任务表现最佳',
+    icon: 'openai',
+    color: '#10a37f',
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o',
+    context: '128K',
+    badge: '旗舰',
+    needsKey: true,
+    envKey: 'OPENAI_API_KEY',
+  },
+  {
+    id: 'glm-4-flash',
+    name: 'GLM-4 Flash',
+    provider: '智谱 AI',
+    description: '智谱免费快模型，国内直连',
+    icon: 'zhipu',
+    color: '#3859ff',
+    baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
+    model: 'glm-4-flash',
+    context: '128K',
+    badge: '免费',
+    needsKey: true,
+    envKey: 'ZHIPU_API_KEY',
+  },
+  {
+    id: 'qwen-plus',
+    name: '通义千问 Plus',
+    provider: '阿里云',
+    description: '阿里云百炼，中文理解优秀',
+    icon: 'qwen',
+    color: '#ff6a00',
+    baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    model: 'qwen-plus',
+    context: '128K',
+    needsKey: true,
+    envKey: 'DASHSCOPE_API_KEY',
+  },
+  {
+    id: 'moonshot',
+    name: 'Kimi',
+    provider: '月之暗面',
+    description: '长文本能力突出',
+    icon: 'moon',
+    color: '#6c5ce7',
+    baseUrl: 'https://api.moonshot.cn/v1',
+    model: 'moonshot-v1-8k',
+    context: '8K',
+    needsKey: true,
+    envKey: 'MOONSHOT_API_KEY',
+  },
+  {
+    id: 'custom',
+    name: '自定义模型',
+    provider: 'OpenAI 兼容',
+    description: '填上任意兼容端点与模型名即可接入',
+    icon: 'bolt',
+    color: '#0ea5e9',
+    baseUrl: '',
+    model: '',
+    context: '—',
+    needsKey: true,
+    envKey: 'CUSTOM_API_KEY',
+  },
+];
+
+export const DEFAULT_MODEL_ID = 'deepseek-chat';
+
+export function getModel(id: string): ModelInfo {
+  return MODELS.find((m) => m.id === id) ?? MODELS[0];
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  modelId: DEFAULT_MODEL_ID,
+  systemPrompt: '你是一个专业、友好且简洁的 AI 助手。回答使用中文，代码给出清晰注释。',
+  temperature: 0.7,
+  maxTokens: 2048,
+  apiKey: '',
+  baseUrl: '',
+  theme: 'dark',
+  showReasoning: true,
+};
